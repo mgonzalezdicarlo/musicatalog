@@ -20,19 +20,19 @@ Primary goals:
 
 ## 2. Settled Technology Stack
 
-| Concern | Technology | Notes |
-|---|---|---|
-| Web application | Next.js App Router | Full-stack monolith; no separate SPA/API deployment |
-| Language | TypeScript, strict mode | Use explicit types and avoid unsafe `any` |
-| Database | PostgreSQL | System of record for composers, works, and listening sessions |
-| ORM | Prisma | Schema, migrations, and typed data access |
-| Validation | Zod | Validate untrusted input at server boundaries |
-| Unit/integration tests | Vitest | Domain logic, adapters, import logic, and database-facing tests as appropriate |
-| End-to-end tests | Playwright | User-visible critical flows |
-| CI | GitHub Actions | Run checks and tests on pushes and pull requests |
-| Authentication | Auth.js + GitHub OAuth | Restrict access to the owner's GitHub account |
-| Hosting | Vercel | Target application host |
-| Hosted PostgreSQL | Neon or Supabase | Provider choice can be finalised before deployment |
+| Concern                | Technology              | Notes                                                                          |
+| ---------------------- | ----------------------- | ------------------------------------------------------------------------------ |
+| Web application        | Next.js App Router      | Full-stack monolith; no separate SPA/API deployment                            |
+| Language               | TypeScript, strict mode | Use explicit types and avoid unsafe `any`                                      |
+| Database               | PostgreSQL              | System of record for composers, works, and listening sessions                  |
+| ORM                    | Prisma                  | Schema, migrations, and typed data access                                      |
+| Validation             | Zod                     | Validate untrusted input at server boundaries                                  |
+| Unit/integration tests | Vitest                  | Domain logic, adapters, import logic, and database-facing tests as appropriate |
+| End-to-end tests       | Playwright              | User-visible critical flows                                                    |
+| CI                     | GitHub Actions          | Run checks and tests on pushes and pull requests                               |
+| Authentication         | Auth.js + GitHub OAuth  | Restrict access to the owner's GitHub account                                  |
+| Hosting                | Vercel                  | Target application host                                                        |
+| Hosted PostgreSQL      | Neon or Supabase        | Provider choice can be finalised before deployment                             |
 
 Do not add a CSS framework or component library at project setup. The visual direction has not been selected. Early pages should use semantic HTML and functional, unstyled wireframes.
 
@@ -109,12 +109,12 @@ An adapter should isolate provider-specific request/response formats, errors, ra
 
 Provider responsibilities:
 
-| Provider | Planned use | Runtime behaviour |
-|---|---|---|
+| Provider  | Planned use                       | Runtime behaviour                                                                |
+| --------- | --------------------------------- | -------------------------------------------------------------------------------- |
 | Open Opus | Initial composers/works catalogue | Download/profile a snapshot and import it; no routine runtime calls for browsing |
-| Spotify | Optional album catalogue search | User-triggered requests only; behind a feature flag; server-side only |
-| Wikidata | Structured identifiers and facts | Phase 5, lazy/on-demand enrichment |
-| Wikipedia | Biographical and historical prose | Phase 5, lazy/on-demand extracts with attribution and licence tracking |
+| Spotify   | Optional album catalogue search   | User-triggered requests only; behind a feature flag; server-side only            |
+| Wikidata  | Structured identifiers and facts  | Phase 5, lazy/on-demand enrichment                                               |
+| Wikipedia | Biographical and historical prose | Phase 5, lazy/on-demand extracts with attribution and licence tracking           |
 
 ## 4. Open Opus Import Architecture
 
