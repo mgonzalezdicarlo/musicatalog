@@ -125,14 +125,14 @@ Use the details in `ARCHITECTURE.md` and `DATA_MODEL.md` for implementation cons
 
 Use the existing GitHub Issues and milestones as the task-level plan. The phase structure is:
 
-| Phase | Focus | Expected outcome |
-|---|---|---|
-| P0 | Setup and technical spikes | Project skeleton, database connection, CI, Open Opus profiling, Spotify feasibility check |
-| P1 | First local increment | Import catalogue, search/browse works, log a session, view history; works without external services |
-| P2 | History, authentication, deployment | Edit/delete/filter sessions, login, deployment, backups, JSON export, safe logging |
-| P3 | Data quality | Manual curation, field locks, duplicate report/merge, aliases, import dry-run and reporting |
-| P4 | Spotify album selection | Optional album search and selection per session, temporary cache, attribution, degraded mode |
-| P5 | Enrichment (post-MVP) | Wikidata matching and Wikipedia extracts with source/licence tracking and conflict resolution |
+| Phase | Focus                               | Expected outcome                                                                                    |
+| ----- | ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| P0    | Setup and technical spikes          | Project skeleton, database connection, CI, Open Opus profiling, Spotify feasibility check           |
+| P1    | First local increment               | Import catalogue, search/browse works, log a session, view history; works without external services |
+| P2    | History, authentication, deployment | Edit/delete/filter sessions, login, deployment, backups, JSON export, safe logging                  |
+| P3    | Data quality                        | Manual curation, field locks, duplicate report/merge, aliases, import dry-run and reporting         |
+| P4    | Spotify album selection             | Optional album search and selection per session, temporary cache, attribution, degraded mode        |
+| P5    | Enrichment (post-MVP)               | Wikidata matching and Wikipedia extracts with source/licence tracking and conflict resolution       |
 
 The first useful increment is **find a work and log a listening session**. It must not require Spotify credentials, hosting, or an external API key.
 

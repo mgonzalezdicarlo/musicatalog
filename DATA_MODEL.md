@@ -95,44 +95,44 @@ The diagram includes fields added in later phases to make the target model visib
 
 ### 3.1. `composer` - Phase P1, with curation fields in P3 and enrichment in P5
 
-| Attribute | Phase | Meaning / constraints |
-|---|---|---|
-| `id` | P1 | `bigint` identity primary key |
-| `open_opus_id` | P1 | Nullable unique external ID from Open Opus |
-| `full_name` | P1 | Composer's complete display name |
-| `sort_name` | P1 | Name form used for sorting/search |
-| `epoch` | P1 | Historical period supplied by Open Opus |
-| `birth_year` | P1 | Year only; do not fabricate month/day because Open Opus may use placeholder dates |
-| `death_year` | P1 | Year only; same date-precision rule |
-| `source` | P1 | `open_opus` or `manual` |
-| `created_at`, `updated_at` | P1 | Record timestamps |
-| `locked_fields` | P3 | Text array of fields protected from re-import overwrite |
-| `needs_review` | P3 | Indicates a record requiring curator review |
-| `merged_into_id` | P3 | Nullable self-reference used to preserve merged-record resolution |
-| `wikidata_qid` | P5 | Nullable unique Wikidata identifier |
+| Attribute                  | Phase | Meaning / constraints                                                             |
+| -------------------------- | ----- | --------------------------------------------------------------------------------- |
+| `id`                       | P1    | `bigint` identity primary key                                                     |
+| `open_opus_id`             | P1    | Nullable unique external ID from Open Opus                                        |
+| `full_name`                | P1    | Composer's complete display name                                                  |
+| `sort_name`                | P1    | Name form used for sorting/search                                                 |
+| `epoch`                    | P1    | Historical period supplied by Open Opus                                           |
+| `birth_year`               | P1    | Year only; do not fabricate month/day because Open Opus may use placeholder dates |
+| `death_year`               | P1    | Year only; same date-precision rule                                               |
+| `source`                   | P1    | `open_opus` or `manual`                                                           |
+| `created_at`, `updated_at` | P1    | Record timestamps                                                                 |
+| `locked_fields`            | P3    | Text array of fields protected from re-import overwrite                           |
+| `needs_review`             | P3    | Indicates a record requiring curator review                                       |
+| `merged_into_id`           | P3    | Nullable self-reference used to preserve merged-record resolution                 |
+| `wikidata_qid`             | P5    | Nullable unique Wikidata identifier                                               |
 
 Relationship: one composer has many works. Each work has exactly one composer in the MVP.
 
 ### 3.2. `work` - Phase P1, with curation fields in P3 and enrichment in P5
 
-| Attribute | Phase | Meaning / constraints |
-|---|---|---|
-| `id` | P1 | `bigint` identity primary key |
-| `composer_id` | P1 | Required FK to `composer.id`; use `ON DELETE RESTRICT` |
-| `open_opus_id` | P1 | Nullable unique external ID from Open Opus |
-| `title` | P1 | Work title. Catalogue number remains embedded in the title initially |
-| `subtitle` | P1 | Optional subtitle from source data |
-| `genre` | P1 | Genre/category supplied by Open Opus |
-| `popular` | P1 | Open Opus popular flag, where supplied |
-| `recommended` | P1 | Open Opus recommended flag, where supplied |
-| `search_text` | P1 | Normalized text used for searching |
-| `source` | P1 | `open_opus` or `manual` |
-| `created_at`, `updated_at` | P1 | Record timestamps |
-| `locked_fields` | P3 | Text array of fields protected from re-import overwrite |
-| `needs_review` | P3 | Indicates a record requiring curator review |
-| `merged_into_id` | P3 | Nullable self-reference used to preserve merged-record resolution |
-| `wikidata_qid` | P5 | Nullable unique Wikidata identifier |
-| `composed_year` | P5 | Composition year, only when sourced reliably |
+| Attribute                  | Phase | Meaning / constraints                                                |
+| -------------------------- | ----- | -------------------------------------------------------------------- |
+| `id`                       | P1    | `bigint` identity primary key                                        |
+| `composer_id`              | P1    | Required FK to `composer.id`; use `ON DELETE RESTRICT`               |
+| `open_opus_id`             | P1    | Nullable unique external ID from Open Opus                           |
+| `title`                    | P1    | Work title. Catalogue number remains embedded in the title initially |
+| `subtitle`                 | P1    | Optional subtitle from source data                                   |
+| `genre`                    | P1    | Genre/category supplied by Open Opus                                 |
+| `popular`                  | P1    | Open Opus popular flag, where supplied                               |
+| `recommended`              | P1    | Open Opus recommended flag, where supplied                           |
+| `search_text`              | P1    | Normalized text used for searching                                   |
+| `source`                   | P1    | `open_opus` or `manual`                                              |
+| `created_at`, `updated_at` | P1    | Record timestamps                                                    |
+| `locked_fields`            | P3    | Text array of fields protected from re-import overwrite              |
+| `needs_review`             | P3    | Indicates a record requiring curator review                          |
+| `merged_into_id`           | P3    | Nullable self-reference used to preserve merged-record resolution    |
+| `wikidata_qid`             | P5    | Nullable unique Wikidata identifier                                  |
+| `composed_year`            | P5    | Composition year, only when sourced reliably                         |
 
 Relationship: one work belongs to one composer and can have many listening sessions.
 
@@ -140,16 +140,16 @@ MVP limitation: works associated with multiple composers or arrangers are not mo
 
 ### 3.3. `listening_session` - Phase P1, Spotify reference added in P4
 
-| Attribute | Phase | Meaning / constraints |
-|---|---|---|
-| `id` | P1 | `bigint` identity primary key |
-| `work_id` | P1 | Required FK to `work.id`; use `ON DELETE RESTRICT` |
-| `listened_on` | P1 | Required listening date |
-| `rating` | P1 | Nullable `smallint`; database CHECK permits values 1 through 10 only |
-| `notes` | P1 | Optional personal notes about this listening session |
-| `recording_note` | P1 | Optional free-text recording note entered by the user; never prefill from Spotify |
-| `created_at`, `updated_at` | P1 | Record timestamps |
-| `spotify_album_id` | P4 | Nullable text value containing the selected Spotify album ID; no FK |
+| Attribute                  | Phase | Meaning / constraints                                                             |
+| -------------------------- | ----- | --------------------------------------------------------------------------------- |
+| `id`                       | P1    | `bigint` identity primary key                                                     |
+| `work_id`                  | P1    | Required FK to `work.id`; use `ON DELETE RESTRICT`                                |
+| `listened_on`              | P1    | Required listening date                                                           |
+| `rating`                   | P1    | Nullable `smallint`; database CHECK permits values 1 through 10 only              |
+| `notes`                    | P1    | Optional personal notes about this listening session                              |
+| `recording_note`           | P1    | Optional free-text recording note entered by the user; never prefill from Spotify |
+| `created_at`, `updated_at` | P1    | Record timestamps                                                                 |
+| `spotify_album_id`         | P4    | Nullable text value containing the selected Spotify album ID; no FK               |
 
 Important rules:
 
@@ -174,17 +174,17 @@ The exact Prisma representation and migration syntax must be tested against the 
 
 This table is temporary provider cache, not a durable domain catalogue.
 
-| Attribute | Meaning |
-|---|---|
-| `spotify_id` | Spotify album ID; primary key |
-| `name` | Temporarily cached album name |
+| Attribute      | Meaning                                |
+| -------------- | -------------------------------------- |
+| `spotify_id`   | Spotify album ID; primary key          |
+| `name`         | Temporarily cached album name          |
 | `artists_text` | Temporarily cached artist display text |
-| `release_date` | Temporarily cached release date |
-| `image_url` | Temporarily cached artwork URL |
-| `external_url` | Link to the album on Spotify |
-| `total_tracks` | Temporarily cached track count |
-| `fetched_at` | When the provider data was retrieved |
-| `expires_at` | Expiration time for the cached record |
+| `release_date` | Temporarily cached release date        |
+| `image_url`    | Temporarily cached artwork URL         |
+| `external_url` | Link to the album on Spotify           |
+| `total_tracks` | Temporarily cached track count         |
+| `fetched_at`   | When the provider data was retrieved   |
+| `expires_at`   | Expiration time for the cached record  |
 
 Rules:
 
@@ -216,15 +216,15 @@ Do not implement these as part of P1 unless a specific issue explicitly requires
 
 ## 4. Relationships and Cardinalities
 
-| Relationship | Cardinality | Rule |
-|---|---|---|
-| Composer -> Work | 1:N | A composer can have many works; each MVP work has one required composer |
-| Work -> ListeningSession | 1:N | A work can have many sessions; each session belongs to one required work |
-| Session -> Spotify album | 0:1 | A session may have one optional selected album ID |
-| Spotify album ID -> Sessions | 1:N | The same Spotify album ID may appear in multiple sessions, e.g. an album containing several works |
-| Composer -> ComposerAlias | 1:N | Added in P3 |
-| Work -> WorkAlias | 1:N | Added in P3 |
-| Work -> WorkMovement | 1:N | Backlog only; separate table, not a recursive work hierarchy |
+| Relationship                 | Cardinality | Rule                                                                                              |
+| ---------------------------- | ----------- | ------------------------------------------------------------------------------------------------- |
+| Composer -> Work             | 1:N         | A composer can have many works; each MVP work has one required composer                           |
+| Work -> ListeningSession     | 1:N         | A work can have many sessions; each session belongs to one required work                          |
+| Session -> Spotify album     | 0:1         | A session may have one optional selected album ID                                                 |
+| Spotify album ID -> Sessions | 1:N         | The same Spotify album ID may appear in multiple sessions, e.g. an album containing several works |
+| Composer -> ComposerAlias    | 1:N         | Added in P3                                                                                       |
+| Work -> WorkAlias            | 1:N         | Added in P3                                                                                       |
+| Work -> WorkMovement         | 1:N         | Backlog only; separate table, not a recursive work hierarchy                                      |
 
 There is no MVP `Track`, `Recording`, `Performer`, or `ListeningGroup` domain entity.
 
@@ -280,16 +280,16 @@ Subsequent imports must not overwrite locked fields. The import process should r
 
 The following are known future capabilities, not missing MVP requirements:
 
-| Backlog item | Planned model direction |
-|---|---|
-| B1 - Movements | Separate `movement` table with 1:N relationship from work; not recursive work hierarchy |
-| B2 - Recording entity | Musicatalog-owned entity representing a work + performers + year, reusable across listening sessions |
-| B3 - Track-level selection | Introduce only after the recording model is designed; requires explicit mapping of tracks to works |
-| B4 - Performer catalogue | Evaluate MusicBrainz / Open Opus performer coverage, data quality, and licence first |
-| B5 - Listening statistics | Derive from Musicatalog's own listening sessions only, never from Spotify content |
-| B6 - Listening groups | Group sessions that belong to one listening occasion |
-| B7 - CSV import/export | Ensure round-trip preservation of all fields |
-| B8 - Multi-composer works and arrangements | Design explicit many-to-many composer/work and arranger relationships before implementation |
+| Backlog item                               | Planned model direction                                                                              |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| B1 - Movements                             | Separate `movement` table with 1:N relationship from work; not recursive work hierarchy              |
+| B2 - Recording entity                      | Musicatalog-owned entity representing a work + performers + year, reusable across listening sessions |
+| B3 - Track-level selection                 | Introduce only after the recording model is designed; requires explicit mapping of tracks to works   |
+| B4 - Performer catalogue                   | Evaluate MusicBrainz / Open Opus performer coverage, data quality, and licence first                 |
+| B5 - Listening statistics                  | Derive from Musicatalog's own listening sessions only, never from Spotify content                    |
+| B6 - Listening groups                      | Group sessions that belong to one listening occasion                                                 |
+| B7 - CSV import/export                     | Ensure round-trip preservation of all fields                                                         |
+| B8 - Multi-composer works and arrangements | Design explicit many-to-many composer/work and arranger relationships before implementation          |
 
 Do not introduce these entities or relationships as incidental additions to MVP issues.
 
